@@ -1,4 +1,0 @@
-project_id = "netra-tafsu-attendance"
-
-[functions.netra-api]
-verify_jwt = false

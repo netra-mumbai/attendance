@@ -6,7 +6,7 @@ const edgeKey=secretKeys.default||Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
 if(!edgeUrl||!edgeKey)throw new Error('SUPABASE_URL and a server-side Supabase secret key are required.');
 const supabase = createClient(edgeUrl,edgeKey,{auth:{persistSession:false,autoRefreshToken:false}});
 const encoder = new TextEncoder();
-function cors(req:Request){const origin=req.headers.get('origin')||'';const configured=Deno.env.get('ALLOWED_ORIGIN')||'';const allow=origin==='http://localhost:5173'||origin===configured?origin:configured||'null';return {'Access-Control-Allow-Origin':allow,'Access-Control-Allow-Headers':'authorization, x-client-info, apikey, content-type','Access-Control-Allow-Methods':'POST, OPTIONS','Vary':'Origin'};}
+function cors(req:Request){const origin=req.headers.get('origin')||'';const configured=(Deno.env.get('ALLOWED_ORIGIN')||'').split(',').map(value=>value.trim()).filter(Boolean);const allow=origin==='http://localhost:5173'||configured.includes(origin)?origin:configured[0]||'null';return {'Access-Control-Allow-Origin':allow,'Access-Control-Allow-Headers':'authorization, x-client-info, apikey, content-type','Access-Control-Allow-Methods':'POST, OPTIONS','Vary':'Origin'};}
 function json(req:Request,data:unknown,status=200){return new Response(JSON.stringify(data),{status,headers:{...cors(req),'Content-Type':'application/json','Cache-Control':'no-store'}})}
 function indiaDate(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
 function indiaTime(value:string){return new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:true}).format(new Date(value))}

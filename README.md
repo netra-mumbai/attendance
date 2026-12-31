@@ -84,7 +84,11 @@ Then run `npm.cmd run dev`. Admin sessions stay in page memory and are not persi
 
 ## 5. Deploy the static frontend
 
-Build with `npm run build`, publish the `dist` folder to a static host, and set only the Supabase URL and public publishable key as frontend build variables. `public/_redirects` supplies the SPA fallback. After the host URL is known, update `ALLOWED_ORIGIN` to that exact origin and redeploy the function.
+Build with `npm run build`, publish the `dist` folder to a static host, and set only `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` as frontend build variables. For Appwrite, set these in the site's build environment before creating a deployment. `public/_redirects` supplies the SPA fallback. Set the exact site origin in the Supabase function environment; multiple origins can be comma-separated:
+
+```sh
+supabase secrets set --remote=dmlkqyyhuqclxoppuyjq ALLOWED_ORIGIN="https://attendance.appwrite.network"
+```
 
 ## Employee CSV format
 

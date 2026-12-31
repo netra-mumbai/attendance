@@ -90,6 +90,10 @@ Build with `npm run build`, publish the `dist` folder to a static host, and set 
 supabase secrets set --remote=dmlkqyyhuqclxoppuyjq ALLOWED_ORIGIN="https://attendance.appwrite.network"
 ```
 
+### Firebase Hosting alternative
+
+The `firebase-deploy` branch contains Firebase Hosting configuration for project `attendance-c7e9d`. It serves the same Vite build from `dist` and rewrites application routes to `index.html`. The Firebase web app is initialized from `src/firebase.ts`. The app still uses Supabase for its data and Admin API, so provide `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` before building. From this branch, run `npm run build` and `firebase deploy --only hosting`. Add the Firebase Hosting origin to Supabase `ALLOWED_ORIGIN` if the deployed site uses a different URL.
+
 ## Employee CSV format
 
 The Employees page accepts CSV headers `employee_code,full_name,designation,is_active,display_order`. Employee codes are normalized to uppercase and must be unique. Imports are performed by an authenticated Admin for the currently selected unit and each created/updated employee is audited.
